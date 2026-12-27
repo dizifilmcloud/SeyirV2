@@ -1,0 +1,12 @@
+{
+  "movies": [
+    {
+      "id": "seyirv2-test",
+      "title": "SeyirV2 Test Videosu",
+      "description": "SeyirV2 için oluşturulan 5 saniyelik sessiz test videosu.",
+      "poster": "https://raw.githubusercontent.com/dizifilmcloud/SeyirV2/builds/poster.jpg",
+      "media": "https://raw.githubusercontent.com/dizifilmcloud/SeyirV2/builds/test.mp4",
+      "authorized": true
+    }
+  ]
+}

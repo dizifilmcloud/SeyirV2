@@ -1,0 +1,8 @@
+{
+  "name": "SeyirV2",
+  "description": "SeyirV2 özgün test kataloğu",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/dizifilmcloud/SeyirV2/builds/plugins.json"
+  ]
+}
