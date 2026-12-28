@@ -17,6 +17,7 @@ Listede site, arama, içerik sayfası ve örnek videoda ilk kare kontrollerinden
 | Anime ve çizgi film · Anizium | MRC | 7 |
 | Anime ve çizgi film · Anizm | MRC | 5 |
 | Belgesel · BelgeselX | MRC | 6 |
+| Canlı TV | BTVault | 6 |
 | Dizi · BirAsyaDizi | MRC | 5 |
 | Dizi · DiziGom | MRC | 19 |
 | Dizi · DiziLife | MRC | 7 |
@@ -29,9 +30,10 @@ Listede site, arama, içerik sayfası ve örnek videoda ilk kare kontrollerinden
 | Film · SinemaCX | MRC | 9 |
 | Film · Sinezy | MRC | 9 |
 | Film · Yeşilçam TV | MRC | 4 |
+| Spor · vavooSpor | BTVault | 3 |
 
 Android testi bir örneği kapsar. Bölüm, dil, ülke ve internet bağlantısına göre sonuç değişebilir. Üçüncü taraf eklentileri cihazda kod çalıştırır. Yalnızca güvendiğiniz eklentileri ve erişim hakkınız olan içerikleri kullanın.
 
-[İlk 53 sitenin 28 Aralık 2026 tarihli karşılaştırması](KONTROL.md) · [Önceki test eklentisinin sonuçları](TEST_RESULTS.md)
+[Kekik ve BTVault paket kontrolü](KAYNAKLAR.md) · [İlk 53 sitenin 28 Aralık 2026 tarihli karşılaştırması](KONTROL.md) · [Önceki test eklentisinin sonuçları](TEST_RESULTS.md)
 
 SeyirV2_source.zip ve SeyirFeed.cs3 ilk deneme sürümüne aittir. Güncel dizini sec.py oluşturur.
