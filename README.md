@@ -1,45 +1,37 @@
-# SeyirV2 — 0.2
+# SeyirV2
 
-SeyirV2, CloudStream için Kotlin tabanlı bir deneme eklentisi ve kaynak bağlantı denetim aracıdır.
-Deneme eklentisi için özel olarak hazırlanmış, 5 saniyelik sessiz H.264 MP4 video içerir.
+CloudStream'de **Ayarlar → Eklentiler → Depo ekle** yolunu açıp şu adresi yapıştırın.
 
-## Eklentiyi yükleme
-
-GitHub yayın dalındaki kurulum adresi:
-
-```
+```text
 https://raw.githubusercontent.com/dizifilmcloud/SeyirV2/builds/repo.json
 ```
 
-CloudStream > Ayarlar > Eklentiler > Depo ekle menüsüne bu adres girilir.
-Repo manifesti, eklenti listesi, .cs3 dosyası ve özgün test video dosyası derleme ve yayın aşamasında aynı dalda yer alır.
-Eklentide yalnızca özgün test kaydı vardır; 53 site için yeni oynatma eklentileri bulunmaz.
+## Son kontrol
 
-## Bağlantı denetimi
+2026-12-28T04:34:06+03:00 · [Seyir TR Android ölçümleri](https://github.com/dizifilmcloud/seyir-tr/blob/main/KATALOG.md)
 
-```sh
-python -m unittest discover -s tests -v
-python scripts/check_sources.py
-```
+Listede site, arama, içerik sayfası ve örnek videoda ilk kare kontrollerinden geçen eklentiler bulunur. Paket adresleri kaynak sürümüne sabitlenir. Dosya boyutu, SHA-256 özeti ve arşiv yapısı ayrıca kontrol edilir.
 
-`reports/health.csv` ve `reports/health.json` dosyaları 53 internet kaynağının HTTP durumunu ve topluluk depolarındaki eklenti adı eşleşmelerini gösterir.
-HTTP, DNS, TLS, bağlantı sıfırlama, zaman aşımı ve şüpheli sayfa durumları ayrı tutulur. HTML kontrolü video oynatma testi değildir.
-Üçüncü taraf film veya ses dosyası indirilmez.
+| Eklenti | Kaynak | Sürüm |
+|---|---|---:|
+| Anime ve çizgi film · Anizium | MRC | 7 |
+| Anime ve çizgi film · Anizm | MRC | 5 |
+| Belgesel · BelgeselX | MRC | 6 |
+| Dizi · BirAsyaDizi | MRC | 5 |
+| Dizi · DiziGom | MRC | 19 |
+| Dizi · DiziLife | MRC | 7 |
+| Dizi · DiziMag | MRC | 4 |
+| Dizi · Star TV | MRC | 6 |
+| Film · FilmEkseni | MRC | 7 |
+| Film · FullHDFilm | Kekik | 36 |
+| Film · HdFilmCehennemi2 | MRC | 6 |
+| Film · RareFilmm | MRC | 6 |
+| Film · SinemaCX | MRC | 9 |
+| Film · Sinezy | MRC | 9 |
+| Film · Yeşilçam TV | MRC | 4 |
 
-## Derleme
+Android testi bir örneği kapsar. Bölüm, dil, ülke ve internet bağlantısına göre sonuç değişebilir. Üçüncü taraf eklentileri cihazda kod çalıştırır. Yalnızca güvendiğiniz eklentileri ve erişim hakkınız olan içerikleri kullanın.
 
-JDK 17, Gradle 8.13 ve Android API 35 gerekir. GitHub Actions testleri çalıştırır, repo adresini yapılandırır, eklentiyi derler ve derleme başarılı olursa `builds` dalını yayımlar. Yayınlanacak dosyaların varlığı kontrol edilir. Önceki derlemeler dal geçmişinde korunur.
+[İlk 53 sitenin 28 Aralık 2026 tarihli karşılaştırması](KONTROL.md) · [Önceki test eklentisinin sonuçları](TEST_RESULTS.md)
 
-```sh
-export GITHUB_REPOSITORY=owner/SeyirV2
-python scripts/prepare_release.py "$GITHUB_REPOSITORY" /tmp/seyir-release
-gradle make makePluginsJson ensureJarCompatibility
-python scripts/prepare_release.py "$GITHUB_REPOSITORY" /tmp/seyir-release --assemble
-```
-
-Resmî API kaynakları: https://github.com/recloudstream/cloudstream ve https://github.com/recloudstream/extensions
-
-## Connection reset
-
-Bu hata sunucu, ağ yolu veya TLS kaynaklı olabilir. Eklenti geçici soket hatasında bir kez yeniden dener ve sertifika doğrulamasını devre dışı bırakmaz.
-CloudStream 4.9.1 ile Android 9 emülatöründe özgün test videosunun uygulama içi oynatımı doğrulandı. Fiziksel Android cihazı ve GitHub üzerinden gerçek ağ koşulları ayrı test gerektirir.
+SeyirV2_source.zip ve SeyirFeed.cs3 ilk deneme sürümüne aittir. Güncel dizini sec.py oluşturur.
