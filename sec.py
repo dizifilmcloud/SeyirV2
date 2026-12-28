@@ -63,7 +63,8 @@ def select(items, report, state, get=download):
         rec = records.get(item["internalName"])
         if not rec or rec["durum"] not in ("oynadi","yedek") or item["status"] != 1:
             return None
-        if item["name"].split(" · ")[0] not in CATEGORIES:
+        extra = item["internalName"] in {"CanliTV","vavooSpor"} and rec["secili"] == "BTVault__"+item["internalName"]
+        if not extra and item["name"].split(" · ")[0] not in CATEGORIES:
             return None
         return verify(item, rec, state, report["kaynaklar"], get)
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
@@ -73,7 +74,7 @@ def select(items, report, state, get=download):
     return out
 
 def render(out, report, dest):
-    repo = dict(name="SeyirV2",description=f"{len(out)} eklenti · Film, dizi, anime ve belgesel",manifestVersion=1,pluginLists=[BASE+"plugins.json"])
+    repo = dict(name="SeyirV2",description=f"{len(out)} eklenti · Film, dizi, anime, belgesel, TV ve spor",manifestVersion=1,pluginLists=[BASE+"plugins.json"])
     for name, value in (("repo",repo),("plugins",out)):
         (dest / (name+".json")).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     title = ["# SeyirV2", "", "CloudStream'de **Ayarlar → Eklentiler → Depo ekle** yolunu açıp şu adresi yapıştırın.", "", "```text", BASE+"repo.json", "```", "",
@@ -85,7 +86,7 @@ def render(out, report, dest):
         sel=next(s for s in rec["kaynaklar"] if s["id"]==rec["secili"])
         title.append(f'| {item["name"]} | {sel["src"]} | {sel["version"]} |')
     title += ["", "Android testi bir örneği kapsar. Bölüm, dil, ülke ve internet bağlantısına göre sonuç değişebilir. Üçüncü taraf eklentileri cihazda kod çalıştırır. Yalnızca güvendiğiniz eklentileri ve erişim hakkınız olan içerikleri kullanın.",
-              "", "[İlk 53 sitenin 28 Aralık 2026 tarihli karşılaştırması](KONTROL.md) · [Önceki test eklentisinin sonuçları](TEST_RESULTS.md)", "",
+              "", "[Kekik ve BTVault paket kontrolü](KAYNAKLAR.md) · [İlk 53 sitenin 28 Aralık 2026 tarihli karşılaştırması](KONTROL.md) · [Önceki test eklentisinin sonuçları](TEST_RESULTS.md)", "",
               "SeyirV2_source.zip ve SeyirFeed.cs3 ilk deneme sürümüne aittir. Güncel dizini sec.py oluşturur."]
     (dest/"README.md").write_text("\n".join(title)+"\n",encoding="utf-8")
 
